@@ -1,0 +1,15 @@
+#端口
+server:
+  port: 8010
+
+#注册到eureka的服务地址
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:6868/eureka/
+    instance:
+        prefer-ip-address: true
+
+spring:
+  application:
+    name: ymft-ribbon

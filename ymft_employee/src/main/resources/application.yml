@@ -1,0 +1,25 @@
+#微服务注册到eureka配置
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:6868/eureka/
+server:
+  port: 9003
+spring:
+  application:
+    name: ymft-employee #指定服务名
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://47.93.207.33:3306/ymft?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2b8
+    username: admin
+    password: ymkj0530
+  jpa:
+    database: MySQL
+    show-sql: true
+    open-in-view: true
+    hibernate:
+      ddl-auto: update
+  redis:
+    host: 127.0.0.1
+    port: 6379
+

@@ -1,0 +1,90 @@
+spring:
+  datasource:
+#   数据源基本配置
+    username: root
+    password: yM@100$hz
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://47.99.205.18:3306/property_new?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2b8&rewriteBatchedStatements=true
+    type: com.alibaba.druid.pool.DruidDataSource
+#   高级配置
+    initialSize: 5
+    minIdle: 5
+    maxActive: 20
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 300000
+    validationQuery: SELECT 1 FROM DUAL
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+#   配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+    filters: stat,wall,log4j
+    maxPoolPreparedStatementPerConnectionSize: 20
+    useGlobalDataSourceStat: true
+    connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+# jap自动创建表及打印sql
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: com.ymkj.property.dialect.MyMysqlDialect
+    database: mysql
+server:
+  port: 9002
+#注册到eureka的服务地址
+eureka:
+  client:
+    service-url:
+      defaultZone: http://47.99.205.18:9000/eureka
+    instance:
+        prefer-ip-address: true
+ribbon:
+  ReadTimeout: 20000
+  ConnectTimeout: 20000
+  MaxAutoRetries: 1 #同一台实例最大重试次数,不包括首次调用
+  MaxAutoRetriesNextServer: 1 #重试负载均衡其他的实例最大重试次数,不包括首次调用
+  OkToRetryOnAllOperations: false  #是否所有操作都重试
+logging:
+  file: ./logs/property.log
+  register-shutdown-hook: false
+#私人配置
+custom:
+  face:
+    hostIp: 47.99.205.18
+    disc: /face/img
+  swagger:
+    enabled: true
+  card:
+    disc: /face/img
+  login:
+    outtime: 120
+  weixin:
+    appid: wx1bede9bcc06ea055
+    secret: 5e1e3b874dbdb0a71244a4bafcb176b4
+    lang: zh_CN
+  page:
+    page: http://property.ymqct.com/pre_page
+  service:
+    url: https://propertyManager.ymqct.com
+  psges:
+    home: https://property.ymqct.com/pre_page
+  newface:
+    deleteenvir: http://dooropenapi.ymiot.net/api/device/delete.do
+    openenvir: http://dooropenapi.ymiot.net/api/device/opendoor
+    addenvir: http://dooropenapi.ymiot.net/Api/Personnel/insert.do
+    appid: mj564674071ffe6929
+    personAuthorization: http://dooropenapi.ymiot.net/Api/Personnel/auth.do
+    deleteFace: http://dooropenapi.ymiot.net/Api/Personnel/deleteauth.do
+    addFaceMachine: http://dooropenapi.cpyht.com/api/device/insert.do
+messages:
+  url: http://116.62.244.37/yqx/v1/sms/single_send
+  account: 7035
+  apiKey: bab1ed2f6dfb042c8bcef0f1ed961935
+  sign: ZTE5ZDAzOTU4ZDdhZWFiMWFhNGQ0YmI2MTRiZWFiNTg=
+wechat:
+  appid: wx1bede9bcc06ea055
+  appsecret: 5e1e3b874dbdb0a71244a4bafcb176b4
+  mchid: 1545265541

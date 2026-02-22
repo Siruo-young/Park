@@ -1,0 +1,76 @@
+spring:
+  datasource:
+#   数据源基本配置
+    username: root
+    password: yM@100$hz
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://47.99.205.18:3306/face_server?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2b8&rewriteBatchedStatements=true
+    type: com.alibaba.druid.pool.DruidDataSource
+#   高级配置
+    initialSize: 5
+    minIdle: 5
+    maxActive: 20
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 300000
+    validationQuery: SELECT 1 FROM DUAL
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+#   配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+    filters: stat,wall,log4j
+    maxPoolPreparedStatementPerConnectionSize: 20
+    useGlobalDataSourceStat: true
+    connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+# jap自动创建表及打印sql
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+# rabbitmq 配置
+  rabbitmq:
+      host: 47.99.205.18
+      port: 5672
+      username: ymkj_company
+      password: 12345678
+      publisher-confirms: true
+      virtual-host: /
+server:
+  port: 9001
+#注册到eureka的服务地址
+eureka:
+  client:
+    service-url:
+      defaultZone: http://47.99.205.18:9000/eureka/
+    instance:
+        prefer-ip-address: true
+logging:
+  file: ./logs/face_server.log
+  register-shutdown-hook: false
+#私人配置
+custom:
+  swagger:
+    enabled: false
+  face:
+    hostIp: 47.99.205.18
+    rootPath: ./face_image
+    sonPath: /faceImg/
+  card:
+#过闸图片存储位置
+    disc: /face/img
+    person: person
+    photo: photo
+    record: record
+    auto_del: true
+  login:
+  #登录过期时间 单位：分钟
+    outtime: 120
+  newface:
+    deleteenvir: http://dooropenapi.ymiot.net/Api/Personnel/deletelist.do
+    openenvir: http://dooropenapi.ymiot.net/api/device/opendoor
+    addenvir: http://dooropenapi.ymiot.net/Api/Personnel/insert.do
+    appid: 12345678
+    personAuthorization: http://dooropenapi.ymiot.net/Api/Personnel/auth.do
+    deleteFace: http://dooropenapi.ymiot.net/Api/Personnel/deleteauth.do
+
